@@ -1,0 +1,497 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 80px 62px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: var(--export-font-family, var(--font-sans));
+  overflow: hidden;
+}
+
+.backgroundLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backgroundLayer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.root > :not(.backgroundLayer) {
+  z-index: 1;
+}
+
+/* 6주 달도 5주 달과 비슷한 행 높이를 유지하도록, 상·하단 여백과 헤더를 조금 압축한다. */
+.sixWeekMonth {
+  padding-top: 44px;
+  padding-bottom: 30px;
+  gap: 12px;
+}
+
+.sixWeekMonth .heroHeader {
+  min-height: 150px;
+}
+
+.sixWeekMonth .footer {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.hospitalRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.hospitalName {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.monthTitle {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 17px;
+  font-weight: 500;
+  max-width: 100%;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+.heroHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 167px;
+}
+
+.heroTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.heroTitle {
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0;
+  word-break: keep-all;
+  white-space: nowrap;
+}
+
+.heroTitleBlock .subtitle {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.heroHospitalTag {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 220px;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+.heroLogo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+.heroHospitalName {
+  font-size: 30px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.calendarArea {
+  transform:
+    translate(
+      calc(var(--calendar-base-x, 0px) + var(--calendar-edit-x, 0px)),
+      calc(var(--calendar-base-y, 0px) + var(--calendar-edit-y, 0px))
+    )
+    scale(var(--calendar-edit-scale, 1));
+  transform-origin: top left;
+}
+
+.square:not(.instagram) .calendarArea {
+  width: 100%;
+  height: max(765px, var(--popup-calendar-needed-height, 765px));
+  flex: 0 0 max(765px, var(--popup-calendar-needed-height, 765px));
+  align-self: center;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.square:not(.instagram) {
+  padding: 45px 62px 30px;
+  gap: 10px;
+}
+
+.square:not(.instagram) .heroHeader {
+  min-height: 155px;
+}
+
+.square:not(.instagram).sixWeekMonth {
+  padding: 40px 62px 28px;
+  gap: 8px;
+}
+
+.square:not(.instagram).sixWeekMonth .heroHeader {
+  min-height: 150px;
+}
+
+.instagram {
+  padding: 0;
+  gap: 0;
+}
+
+.instagram .heroHeader {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+.instagram .heroTitleBlock {
+  position: static;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.instagram .heroTitle {
+  position: absolute;
+  top: 132px;
+  left: 66px;
+  font-size: 92px;
+  line-height: 1;
+}
+
+.instagram .heroTitleBlock .subtitle {
+  position: absolute;
+  top: 260px;
+  left: 68px;
+  font-size: 28px;
+}
+
+.instagram .heroHospitalTag {
+  position: absolute;
+  top: 40px;
+  right: 38px;
+  width: 330px;
+  height: 72px;
+  justify-content: flex-end;
+}
+
+.instagram .heroHospitalName {
+  font-size: 40px;
+  font-weight: 500;
+}
+
+.instagram .calendarArea {
+  position: absolute;
+  top: 495px;
+  left: 66px;
+  width: 948px;
+  height: 765px;
+  flex: none;
+}
+
+/* Design-team canvases use their native pixel sizes. These variants keep the
+   editable header/calendar aligned to those canvases instead of stretching the
+   old square composition. */
+.a4 {
+  padding: 66px 72px 40px;
+  gap: 24px;
+}
+
+.a4Horizontal.a4 {
+  padding: 70px 72px 50px;
+  gap: 18px;
+}
+
+.a4Horizontal.a4 .heroHeader {
+  min-height: 330px;
+}
+
+.a4Horizontal.a4.noClinicHours .heroHeader {
+  min-height: 250px;
+}
+
+.a4Horizontal.a4 .calendarArea {
+  flex: 1 1 0;
+  --calendar-base-x: 0px;
+  min-height: 0;
+  margin-bottom: 0;
+}
+
+.a4 .heroHeader {
+  /* Reserve the same copy area as the design-team reference. Hospital hours
+     can be placed here later without forcing the calendar cells to stretch. */
+  position: relative;
+  min-height: 560px;
+}
+
+.a4.noClinicHours .heroHeader {
+  min-height: 340px;
+}
+
+.a4 .heroTitleBlock {
+  width: 100%;
+  margin-left: 25px;
+  padding-top: 130px;
+  padding-right: 25px;
+  box-sizing: border-box;
+}
+
+.a4 .heroTitle {
+  font-size: 100px;
+}
+
+.a4 .heroTitle[data-label-style='english'] {
+  font-size: 62px;
+  letter-spacing: -1px;
+}
+
+.a4 .heroTitleBlock .subtitle {
+  font-size: 36px;
+}
+
+.a4 .heroHospitalTag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 260px;
+  height: 180px;
+  transform: translate(15px, -35px);
+}
+
+.a4 .heroHospitalName {
+  font-size: 65px;
+  font-weight: 500;
+}
+
+.a4 .calendarArea {
+  flex: 0 0 1040px;
+  margin-right: 12px;
+  margin-left: 12px;
+  --calendar-base-y: -12px;
+}
+
+.a4:not(.a4Horizontal) .calendarArea {
+  position: absolute;
+  top: 711px;
+  left: 61px;
+  width: 1117px;
+  height: 894px;
+  flex: none;
+  margin: 0;
+  --calendar-base-y: 0px;
+}
+
+.a4Horizontal.a4 {
+  padding: 0;
+  gap: 0;
+}
+
+.a4Horizontal.a4 .heroHeader,
+.a4Horizontal.a4.noClinicHours .heroHeader {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+.a4Horizontal.a4 .heroTitleBlock {
+  position: static;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.a4Horizontal.a4 .heroTitle {
+  position: absolute;
+  top: 320px;
+  left: 90px;
+  width: 470px;
+  font-size: 142px;
+  line-height: 1.13;
+  white-space: normal;
+}
+
+.a4Horizontal.a4 .heroTitle[data-label-style='english'] {
+  font-size: 72px;
+  line-height: 1.02;
+}
+
+.a4Horizontal.a4 .heroTitleBlock .subtitle {
+  position: absolute;
+  top: 1080px;
+  left: 624px;
+  width: 1055px;
+  font-size: 36px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.a4Horizontal.a4 .heroHospitalTag {
+  position: absolute;
+  top: 165px;
+  left: 90px;
+  width: 490px;
+  height: 100px;
+  justify-content: flex-start;
+  transform: none;
+}
+
+.a4Horizontal.a4 .heroHospitalName {
+  font-size: 62px;
+  font-weight: 500;
+}
+
+.a4Horizontal.a4 .calendarArea {
+  position: absolute;
+  top: 170px;
+  left: 628px;
+  width: 1061px;
+  height: max(849px, var(--a4-horizontal-calendar-needed-height, 849px));
+  flex: none;
+  min-height: 0;
+  margin: 0;
+  --calendar-base-x: 0px;
+  --calendar-base-y: 0px;
+}
+
+.didVertical {
+  padding: 120px 92px 60px;
+  gap: 42px;
+}
+
+.didVertical .heroHeader {
+  display: grid;
+  grid-template-rows: 220px auto;
+  align-content: start;
+  min-height: 1400px;
+  transform: translate(25px, 160px);
+}
+
+.didVertical.noClinicHours .heroHeader {
+  min-height: 960px;
+}
+
+.didVertical .heroTitleBlock {
+  grid-row: 2;
+  width: 100%;
+  padding-top: 120px;
+}
+
+.didVertical .heroTitle {
+  font-size: 175px;
+}
+
+.didVertical .heroTitleBlock .subtitle {
+  font-size: 56px;
+}
+
+.didVertical .heroHospitalTag {
+  grid-row: 1;
+  justify-self: start;
+  justify-content: flex-start;
+  width: 620px;
+  height: 220px;
+  transform: translate(50px, 35px);
+}
+
+.didVertical .heroLogo {
+  object-position: left center;
+}
+
+.didVertical .heroHospitalName {
+  font-size: 75px;
+}
+
+.didVertical .calendarArea {
+  flex: 0 0 1600px;
+  --calendar-base-y: -95px;
+}
+
+.didHorizontal {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  grid-template-rows: 1fr auto;
+  gap: 30px 70px;
+  padding: 30px 180px 30px 120px;
+}
+
+.didHorizontal .heroHeader {
+  grid-column: 1;
+  grid-row: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+  box-sizing: border-box;
+  padding-top: 470px;
+}
+
+.didHorizontal .heroTitle {
+  font-size: 190px;
+}
+
+.didHorizontal .heroTitleBlock .subtitle {
+  font-size: 64px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.didHorizontal .heroHospitalTag {
+  order: -1;
+  justify-content: flex-start;
+  width: 650px;
+  height: 175px;
+}
+
+.didHorizontal .heroHospitalName {
+  font-size: 70px;
+}
+
+.didHorizontal .calendarArea {
+  position: absolute;
+  top: 280px;
+  left: 1712px;
+  width: 2000px;
+  height: 1600px;
+  margin: 0;
+}

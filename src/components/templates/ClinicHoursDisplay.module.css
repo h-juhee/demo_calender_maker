@@ -1,0 +1,216 @@
+.root {
+  position: absolute;
+  z-index: 1;
+  color: #171717;
+  font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.itemMain {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.itemMain strong {
+  margin-right: 0.3em;
+  font-weight: var(--clinic-hours-font-weight, 700);
+}
+
+.itemMain > span { font-weight: var(--clinic-hours-font-weight, 400); }
+.inlineText { color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.itemMain em {
+  margin-left: 0.55em;
+  color: #fff;
+  background: #4779ca;
+  border-radius: 999px;
+  font-style: normal;
+  font-weight: var(--clinic-hours-font-weight, 700);
+}
+
+.itemNote {
+  display: block;
+  color: inherit;
+  font-weight: var(--clinic-hours-font-weight, 500);
+  line-height: 1.35;
+}
+
+.root p {
+  margin: 0;
+}
+
+.a4 {
+  top: 420px;
+  left: 92px;
+  width: 1050px;
+  font-size: 36px;
+}
+
+.a4 .grid {
+  grid-template-columns: max-content minmax(0, 1fr);
+  row-gap: 14px;
+  column-gap: var(--clinic-hours-column-gap, 20px);
+}
+
+.a4 .item em {
+  padding: 5px 12px;
+  font-size: 23px;
+}
+
+.a4 .itemNote {
+  margin-top: 3px;
+  font-size: 25px;
+}
+
+.a4 p {
+  margin-top: 14px;
+  font-size: 30px;
+}
+
+.a4Horizontal {
+  top: 675px;
+  left: 90px;
+  width: 470px;
+  font-size: 38px;
+}
+
+.a4Horizontal .grid {
+  grid-template-columns: 1fr;
+  row-gap: var(--clinic-hours-row-gap, 18px);
+}
+
+.a4Horizontal .itemNote {
+  margin-top: 4px;
+  font-size: 23px;
+}
+
+.a4Horizontal p {
+  margin-top: 16px;
+  font-size: 24px;
+}
+
+.a4Horizontal .item em {
+  padding: 5px 12px;
+  font-size: 22px;
+}
+
+.instagram {
+  top: 330px;
+  left: 68px;
+  width: 944px;
+  font-size: 30px;
+}
+
+.instagram .grid {
+  grid-template-columns: max-content minmax(0, 1fr);
+  row-gap: 12px;
+  column-gap: var(--clinic-hours-column-gap, 30px);
+}
+
+.instagram .item em {
+  padding: 5px 12px;
+  font-size: 21px;
+}
+
+.instagram .itemNote {
+  margin-top: 3px;
+  font-size: 21px;
+}
+
+.instagram p {
+  margin-top: 10px;
+  font-size: 22px;
+}
+
+.didHorizontal {
+  top: 1110px;
+  left: 120px;
+  width: 1380px;
+  font-size: 54px;
+}
+
+.a4Horizontal .content,
+.didHorizontal .content { width: max-content; }
+
+.didHorizontal .grid {
+  grid-template-columns: max-content max-content;
+  row-gap: 26px;
+  column-gap: var(--clinic-hours-column-gap, 45px);
+}
+
+.a4Horizontal .itemMain,
+.didHorizontal .itemMain { flex-wrap: nowrap; }
+.a4Horizontal .itemMain > *,
+.didHorizontal .itemMain > * { flex-shrink: 0; }
+.a4Horizontal .inlineText,
+.a4Horizontal .itemNote,
+.a4Horizontal p,
+.didHorizontal .inlineText,
+.didHorizontal .itemNote,
+.didHorizontal p { white-space: nowrap; overflow-wrap: normal; }
+
+.didHorizontal .item em {
+  padding: 8px 20px;
+  font-size: 34px;
+}
+
+.didHorizontal .itemNote {
+  margin-top: 4px;
+  font-size: 38px;
+}
+
+.didHorizontal p {
+  margin-top: 18px;
+  font-size: 42px;
+}
+
+.didVertical {
+  top: 1030px;
+  left: 117px;
+  width: 1860px;
+  font-size: 54px;
+}
+
+.didVertical .grid {
+  grid-template-columns: max-content max-content;
+  row-gap: 24px;
+  column-gap: var(--clinic-hours-column-gap, 70px);
+}
+
+.didVertical .item em {
+  padding: 8px 18px;
+  font-size: 43px;
+  font-weight: var(--clinic-hours-font-weight, 500);
+}
+
+.didVertical .itemMain > span {
+  font-weight: var(--clinic-hours-font-weight, 500);
+}
+
+.didVertical .itemMain strong {
+  margin-right: 0.35em;
+}
+
+.didVertical .itemNote {
+  margin-top: 4px;
+  font-size: 40px;
+}
+
+.didVertical p {
+  margin-top: 16px;
+  font-size: 43px;
+}

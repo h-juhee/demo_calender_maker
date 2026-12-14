@@ -1,0 +1,84 @@
+@import 'pretendard/dist/web/variable/pretendardvariable.css';
+
+:root {
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-border: #e5e7eb;
+  --color-text: #1f2430;
+  --color-text-muted: #6b7280;
+  --color-primary: #2f6fed;
+  --color-primary-hover: #2559c7;
+  --color-primary-bg: #eaf2ff;
+  --color-danger: #e0433f;
+  --color-danger-bg: #fdecec;
+  --color-success: #1a9c6b;
+  --color-success-bg: #e8f8f1;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.1), 0 2px 8px rgba(15, 23, 42, 0.05);
+  --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto,
+    'Malgun Gothic', sans-serif;
+
+  color-scheme: light;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  /* html/body의 overflow는 뷰포트로 전파되므로, 자식 요소(#root)에 걸면 안 됨
+     (sticky 포지셔닝의 기준이 되는 스크롤 컨테이너가 의도치 않게 생겨버림). */
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100svh;
+  width: 100%;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+}
+
+.demo-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 20px; background:#153951; color:white; padding:12px; font-size:14px }
+.demo-nav a,.demo-nav button { color:white; background:none; border:0; cursor:pointer; text-decoration:underline; text-underline-offset:4px }
+.demo-nav span { color:#c3e3ed; font-size:12px }
+.demo-login { margin:10vh auto; width:min(92%,460px); text-align:center; background:white; padding:44px 16px; border-radius:24px; box-shadow:0 16px 54px #15395114; color:#153951 }
+.demo-login h1 { font-size:28px; margin:16px 0 }
+.demo-login p { line-height:1.7; margin-top:14px }
+.demo-login button { margin-top:26px; padding:14px 32px; border:0; border-radius:12px; background:#146b79; color:white; font-weight:700; cursor:pointer }
+.demo-login a { color:#146b79 }

@@ -1,0 +1,698 @@
+.wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  font-family: var(--calendar-font-family, 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, 'Malgun Gothic', sans-serif);
+  font-weight: var(--calendar-font-weight);
+  /* 날짜 숫자가 셀 안에서 시작하는 좌우 여백입니다(.cell의 좌우 padding과 같은 값). 뱃지와 이어서-막대(.mergedBadgeCell)가 이 값을 그대로 써서 날짜 숫자와 시작점을 맞춥니다. */
+  --calendar-cell-hpad: 10px;
+}
+
+.frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid rgba(31, 36, 48, 0.7);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid rgba(31, 36, 48, 0.48);
+  min-height: 54px;
+  align-items: center;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 20px;
+  font-weight: var(--calendar-font-weight, 700);
+  color: #111827;
+  padding: 16px 0 14px;
+}
+
+.sun {
+  color: #B42029;
+}
+
+.sat {
+  color: var(--accent);
+}
+
+.grid {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(var(--calendar-week-count, 6), minmax(0, 1fr));
+  min-height: 0;
+  overflow: hidden;
+  gap: 0;
+  /* 겹치는 일정이 각자 줄을 이어갈 때 쓰는 좌표입니다. --calendar-track-slot은 배지 한 줄의 높이만, 줄 사이 간격은 --calendar-badge-gap(각 규격의 .badges와 동일한 값)이 담당합니다. */
+  --calendar-track-top: 40px;
+  --calendar-track-slot: 26px;
+  --calendar-badge-gap: 4px;
+}
+
+.square:not(.instagram) .grid {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.square:not(.instagram) .cell {
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.square:not(.instagram) .badge {
+  min-height: 22px;
+  padding: 2px 10px;
+  font-size: 17px;
+}
+
+.square:not(.instagram) .badges {
+  --calendar-badge-gap: 4px;
+  --calendar-badge-bottom: 6px;
+  top: 40px;
+}
+
+.cell {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 10px;
+  background: #ffffff;
+  border: 0;
+  border-right: 1px solid rgba(31, 36, 48, 0.48);
+  border-bottom: 1px solid rgba(31, 36, 48, 0.48);
+}
+
+.cellInteractive {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cellInteractive:hover {
+  background: rgba(30, 58, 95, 0.05);
+}
+
+.cellInteractive:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.cell:nth-child(7n) {
+  border-right: 0;
+}
+
+.cell:nth-last-child(-n + 7) {
+  border-bottom: 0;
+}
+
+.day {
+  font-size: 28px;
+  font-weight: var(--calendar-font-weight, 500);
+  line-height: 1;
+  color: #111827;
+}
+
+.dayClosed {
+  color: #B42029;
+}
+
+.dateHeading {
+  display: flex;
+  align-items: center;
+  container-type: inline-size;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.dayNumber {
+  flex-shrink: 0;
+}
+
+.holidayName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #B42029;
+  font-size: calc(var(--holiday-font-size, min(0.68em, calc((100cqi - var(--date-number-width) - 5px) / var(--holiday-name-length)))) * var(--holiday-name-scale, 1));
+  font-weight: var(--calendar-font-weight, 700);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.square .holidayName,
+.instagram .holidayName,
+.a4 .holidayName,
+.a4Horizontal .holidayName {
+  flex-shrink: 0;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.square:not(.instagram) .holidayName,
+.instagram .holidayName {
+  --holiday-font-size: 20px;
+}
+
+.a4:not(.a4Horizontal) .holidayName {
+  --holiday-font-size: 23px;
+}
+
+.a4Horizontal .holidayName {
+  --holiday-font-size: 22px;
+}
+
+.daySaturday {
+  color: var(--accent);
+}
+
+.badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: min(120px, 100%);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-height: 28px;
+  font-family: var(--calendar-font-family, 'Pretendard Variable', 'Pretendard', sans-serif);
+  font-size: 18px;
+  font-weight: var(--calendar-font-weight, 600);
+  line-height: 1.25;
+  font-synthesis: none;
+  padding: 4px 14px;
+  text-align: center;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+}
+
+.badges {
+  --calendar-badge-width: 120px;
+  --calendar-badge-gap: 7px;
+  --calendar-badge-bottom: 8px;
+  display: flex;
+  position: absolute;
+  top: 40px;
+  right: 0;
+  bottom: var(--calendar-badge-bottom);
+  left: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--calendar-badge-gap);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--calendar-cell-hpad, 10px);
+  pointer-events: none;
+}
+
+/** 겹치는 다른 일정과 줄을 맞춰야 하는 날짜용 배치입니다. 가운데 정렬 대신 위에서부터 고정된 줄 순서로 쌓아서, 이어붙는 막대(.mergedBadgeCell)의 위치 계산과 맞아떨어지게 합니다. */
+.trackBadges {
+  justify-content: flex-start;
+}
+
+/** 각 줄의 실제 높이를 --calendar-track-slot과 정확히 맞춰서, 배지 내용에 따라 높이가 달라져 이어붙는 막대(.mergedBadgeCell)와 어긋나는 일이 없게 합니다. 줄 사이 간격은 .badges의 flex gap(--calendar-badge-gap)에서 그대로 나옵니다. */
+.trackBadges > .badge {
+  height: var(--calendar-track-slot);
+  min-height: var(--calendar-track-slot);
+  box-sizing: border-box;
+}
+
+.badges > .badge {
+  flex-shrink: 0;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+.secondarySubtitle {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: 22px;
+  width: max-content;
+  max-width: 90%;
+  padding: 5px 12px;
+  color: #111827;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate(calc(-50% + var(--secondary-subtitle-x, 0px)), var(--secondary-subtitle-y, 0px)) scale(var(--secondary-subtitle-scale, 1));
+  transform-origin: center;
+}
+
+.square:not(.instagram) .secondarySubtitle { bottom: -48px; }
+.instagram .secondarySubtitle { bottom: -55px; font-size: 24px; }
+.a4 .secondarySubtitle { bottom: 34px; font-size: 30px; }
+.a4:not(.a4Horizontal) .secondarySubtitle { bottom: -72px; }
+.a4Horizontal.a4 .secondarySubtitle { bottom: -54px; }
+.didHorizontal .secondarySubtitle { bottom: -95px; font-size: 48px; }
+.didVertical .secondarySubtitle { bottom: -120px; font-size: 44px; }
+
+.timedBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--calendar-badge-gap) + 4px);
+  width: 100%;
+}
+
+.timedBadge > .badge {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.timedBadge > .timeBadge {
+  width: max-content;
+  min-width: var(--calendar-badge-width);
+  max-width: calc(100% - 8px);
+  background: var(--schedule-badge-color, #4779ca);
+  font-weight: var(--calendar-font-weight, 600);
+}
+
+.timedBadge > .timeBadge.badgeTimePlain {
+  background: transparent;
+  color: var(--schedule-badge-color, #4779ca);
+}
+
+.badges > .badge > span {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+.badges > .badge.badgeWithTime {
+  width: min(var(--calendar-badge-width), 100%) !important;
+  min-width: min(var(--calendar-badge-width), 100%) !important;
+  max-width: min(var(--calendar-badge-width), 100%) !important;
+  overflow: visible;
+}
+
+.badges > .badge.badgeWithTime > span {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+}
+
+.badges > .badge.badgeWithTime > span:first-child {
+  flex: 0 0 auto;
+  width: min(var(--calendar-badge-width), 100%) !important;
+  min-width: min(var(--calendar-badge-width), 100%) !important;
+  max-width: min(var(--calendar-badge-width), 100%) !important;
+  padding: 4px 14px;
+  box-sizing: border-box;
+}
+
+.badges > .badge.badgeWithTime > span:last-child {
+  align-self: center;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: calc(100% + 24px) !important;
+}
+
+.badgeClosed {
+  background: var(--schedule-badge-color, #dd4b4b);
+}
+
+.badgeHalf {
+  background: var(--schedule-badge-color, #4779ca);
+}
+
+.badgeShortened,
+.badgeWithTime {
+  min-width: 0;
+  width: min(120px, 100%);
+  max-width: 100%;
+  padding: 0;
+  gap: var(--calendar-badge-gap, 7px);
+  background: transparent;
+}
+
+.badgeShortened:not(.badgeWithTime) {
+  background: var(--schedule-badge-color, #1a9c6b);
+}
+
+.badgeShortened > span,
+.badgeWithTime > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px clamp(7px, 1vw, 14px);
+  background: var(--schedule-badge-color, #1a9c6b);
+  border-radius: 999px;
+  font-weight: var(--calendar-font-weight, 600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badgeShortened:not(.badgeWithTime) > span {
+  background: transparent;
+}
+
+.badgeShortened > .badgeTimePlain,
+.badgeWithTime > .badgeTimePlain {
+  background: transparent;
+  color: var(--schedule-badge-color, #1a9c6b);
+  font-weight: var(--calendar-font-weight, 600) !important;
+}
+
+.badgeWithTime > span:first-child {
+  font-weight: var(--calendar-font-weight, 600) !important;
+}
+
+.badgeNight {
+  background: var(--schedule-badge-color, #4779ca);
+}
+
+.badgeSaturday {
+  background: var(--schedule-badge-color, #6cb3d6);
+}
+
+.badgeSunday {
+  background: var(--schedule-badge-color, #6cb3d6);
+}
+
+.badgePediatric {
+  background: var(--schedule-badge-color, #62cdb7);
+}
+
+.badge.badgePlain {
+  background: transparent;
+  color: var(--schedule-badge-color, #4779ca);
+}
+
+.badge.badgePlain > span {
+  background: transparent;
+}
+
+.badge.badgeWithTime {
+  width: min(120px, 100%);
+  max-width: 100%;
+  background: transparent;
+}
+
+.a4 {
+  padding: 10px;
+  border-radius: 26px;
+}
+
+.a4 .weekdays {
+  min-height: 62px;
+}
+
+.a4 .weekday {
+  padding: 18px 0 16px;
+  font-size: 23px;
+}
+
+.a4 .cell {
+  gap: 14px;
+  padding: 14px 12px;
+}
+
+.a4 .day {
+  font-size: 32px;
+}
+
+.a4 .badge {
+  width: min(140px, 100%);
+  min-height: 32px;
+  font-size: 20px;
+}
+
+.a4 .badges {
+  --calendar-badge-width: 140px;
+  --calendar-badge-gap: 8px;
+}
+
+.a4:not(.a4Horizontal) .cell {
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.a4:not(.a4Horizontal) .badge {
+  min-height: 28px;
+  padding: 3px 10px;
+  font-size: 20px;
+}
+
+.a4:not(.a4Horizontal) .badges {
+  --calendar-badge-gap: 5px;
+  --calendar-badge-bottom: 10px;
+  top: 44px;
+}
+
+.a4:not(.a4Horizontal) .grid {
+  --calendar-track-top: 44px;
+  --calendar-track-slot: 31px;
+  --calendar-badge-gap: 5px;
+}
+
+.instagram {
+  --calendar-cell-hpad: 8px;
+}
+
+.instagram .cell {
+  gap: 4px;
+  padding: 6px 8px;
+}
+
+.instagram .day {
+  font-size: 24px;
+}
+
+.instagram .badge {
+  min-height: 22px;
+  padding: 2px 8px;
+  font-size: 16px;
+}
+
+.instagram .badges {
+  --calendar-badge-width: 116px;
+  --calendar-badge-gap: 4px;
+  --calendar-badge-bottom: 7px;
+  top: 34px;
+}
+
+.instagram .grid {
+  --calendar-track-top: 34px;
+  --calendar-track-slot: 24px;
+  --calendar-badge-gap: 4px;
+}
+
+.instagram .timedBadge {
+  gap: 8px;
+}
+
+.a4Horizontal .weekdays {
+  min-height: 64px;
+}
+
+.a4Horizontal .weekday {
+  padding: 17px 0 14px;
+  font-size: 25px;
+}
+
+.a4Horizontal .cell {
+  gap: 6px;
+  padding: 8px 18px;
+}
+
+.a4Horizontal .day {
+  font-size: 26px;
+}
+
+.a4Horizontal .badge {
+  min-height: 26px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  font-size: 18px;
+}
+
+.a4Horizontal .badges {
+  --calendar-badge-width: 130px;
+  --calendar-badge-gap: 4px;
+  --calendar-badge-bottom: 8px;
+  top: 40px;
+}
+
+.a4Horizontal .grid {
+  --calendar-track-top: 40px;
+  --calendar-track-slot: 29px;
+  --calendar-badge-gap: 4px;
+}
+
+.didVertical {
+  padding: 16px;
+  border-radius: 42px;
+  --calendar-cell-hpad: 20px;
+}
+
+.didVertical .frame {
+  border-width: 4px;
+  border-radius: 32px;
+}
+
+.didVertical .weekdays {
+  min-height: 112px;
+}
+
+.didVertical .weekday {
+  padding: 30px 0 26px;
+  font-size: 40px;
+}
+
+.didVertical .cell {
+  gap: 24px;
+  padding: 24px 20px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.didVertical .day {
+  font-size: 56px;
+}
+
+.didVertical .badge {
+  width: min(240px, 100%);
+  min-width: 0;
+  min-height: 50px;
+  padding: 5px 14px;
+  font-size: 34px;
+  line-height: 1.05;
+}
+
+.didVertical .badges {
+  --calendar-badge-width: 240px;
+  --calendar-badge-gap: 10px;
+  --calendar-badge-bottom: 20px;
+  top: 92px;
+}
+
+.didVertical .badges:not(.singleBadge) .badge,
+.didVertical .mergedBadgeCell .badge {
+  min-height: 54px;
+  padding: 5px 12px;
+  font-size: 34px;
+}
+
+.didVertical .grid {
+  --calendar-track-top: 92px;
+  --calendar-track-slot: 54px;
+  --calendar-badge-gap: 10px;
+}
+
+.didHorizontal {
+  padding: 16px;
+  border-radius: 42px;
+  --calendar-cell-hpad: 18px;
+}
+
+.didHorizontal .frame {
+  border-width: 4px;
+  border-radius: 32px;
+}
+
+.didHorizontal .weekdays {
+  min-height: 110px;
+}
+
+.didHorizontal .weekday {
+  padding: 30px 0 26px;
+  font-size: 40px;
+}
+
+.didHorizontal .cell {
+  gap: 20px;
+  padding: 22px 18px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.didHorizontal .day {
+  font-size: 56px;
+}
+
+.didHorizontal .badge {
+  width: min(270px, 100%);
+  min-width: 0;
+  min-height: 56px;
+  padding: 7px 22px;
+  font-size: 34px;
+}
+
+.didHorizontal .badges {
+  --calendar-badge-width: 270px;
+  --calendar-badge-gap: 10px;
+  --calendar-badge-bottom: 45px;
+  top: 90px;
+}
+
+.didHorizontal .grid {
+  --calendar-track-top: 90px;
+  --calendar-track-slot: 56px;
+  --calendar-badge-gap: 10px;
+}
+
+.mergedBadgeCell {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 var(--calendar-cell-hpad, 10px);
+  pointer-events: none;
+}
+
+.badge.badgeSpan {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* 이어진 뱃지도 개별 트랙 뱃지와 같은 높이를 사용해 세로 패딩과 정렬을 맞춥니다. */
+.mergedBadgeCell > .badge.badgeSpan {
+  height: 100%;
+  min-height: 100%;
+}

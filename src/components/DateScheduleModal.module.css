@@ -1,0 +1,601 @@
+.dateLabel {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.reorderHint {
+  margin: -6px 0 12px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.rangeToggle {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rangeToggleLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.displayModeGroup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.displayModeOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--color-text);
+  font-family: inherit;
+  text-align: center;
+  background: var(--color-surface);
+}
+
+.displayModeOption:hover {
+  border-color: var(--color-primary);
+}
+
+.displayModeOptionSelected {
+  color: #fff;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  font-weight: 600;
+}
+
+.displayModeSummary {
+  color: currentColor;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.scheduleList { display: flex; flex-direction: column; gap: 14px; }
+.scheduleCard { padding: 14px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 12px; transition: opacity 120ms ease; }
+.scheduleCardDragging { opacity: 0.45; }
+.scheduleCardHeader { display: flex; align-items: center; gap: 8px; }
+.scheduleCardHeader strong { font-size: 15px; }
+.accordionTrigger { min-width: 0; flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0; color: var(--color-text); background: transparent; border: 0; cursor: pointer; text-align: left; }
+.accordionTrigger > span:first-child { min-width: 0; display: flex; align-items: baseline; gap: 7px; }
+.accordionTrigger small { overflow: hidden; color: var(--color-text-muted); font-size: 12px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.accordionTrigger svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; transition: transform 160ms ease; }
+.accordionTrigger[aria-expanded='true'] svg { transform: rotate(180deg); }
+.removeScheduleButton { flex: 0 0 auto; padding: 5px 7px; color: var(--color-text-muted); background: transparent; border: 0; cursor: pointer; font-weight: 600; white-space: nowrap; }
+.removeScheduleButton:hover { color: var(--color-danger); }
+
+.dragHandle {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 26px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.duplicateWarning {
+  margin: 8px 0 0 30px;
+  font-size: 12px;
+  color: var(--color-danger);
+}
+.scheduleCardBody { padding-top: 12px; }
+.addScheduleButton { width: 100%; min-height: 44px; margin-top: 14px; margin-bottom: 14px; color: var(--color-primary); background: var(--color-primary-bg); border: 1px dashed var(--color-primary); border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; }
+.addScheduleButton:disabled { color: var(--color-text-muted); background: var(--color-bg); border-color: var(--color-border); border-style: solid; cursor: not-allowed; }
+
+.typeList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.typeOption {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--color-text);
+  font-family: inherit;
+  text-align: left;
+}
+
+.typeOptionWide {
+  grid-column: 1 / -1;
+}
+
+.typeOption:hover {
+  border-color: var(--color-primary);
+}
+
+.typeOptionSelected {
+  color: #fff;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  font-weight: 600;
+}
+
+.typeOptionSelected:hover {
+  border-color: var(--color-primary);
+}
+
+.vacationSource {
+  margin-left: auto;
+  color: currentColor;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+.endTimeField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.timeField {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.timeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.timeTitle {
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.timeTitle small {
+  margin-left: 4px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.timeRange {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.timeInputLabel {
+  min-width: 0;
+}
+
+.timeInputLabel .input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  font-weight: 600;
+}
+
+.timeSeparator {
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.colorField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.colorControls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.timeBadgePreview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.timeBadgePreviewItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.timeBadgePreviewItem small {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.timeBadgePreviewItem strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 24px;
+  box-sizing: border-box;
+  padding: 3px 9px;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.timeBadgePreviewItem .timeBadgePreviewPlain {
+  padding-right: 0;
+  padding-left: 0;
+  background: transparent;
+}
+
+.colorPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.colorPairSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.colorPair .colorRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 8px;
+  align-items: center;
+}
+
+.colorPair .colorRowLabel {
+  grid-column: 1;
+  width: auto;
+}
+
+.colorPair .colorRow > .colorRowInput {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+}
+
+.colorPair .colorReset {
+  grid-column: 2;
+  grid-row: 1;
+  margin-left: 0;
+}
+
+.colorHint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.colorRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.colorRowLabel {
+  flex: 0 0 56px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.colorRow > .colorRowInput {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.colorRow > input[type='number'].colorRowInput {
+  flex: 0 1 90px;
+}
+
+.colorReset {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.colorReset:hover {
+  color: var(--color-primary);
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.input {
+  padding: 10px 12px;
+  font-size: 15px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+select.input {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23222b3a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+.input::placeholder {
+  font-size: 12px;
+}
+
+.toggleOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.rangeField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.rangeDateField {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rangeDateField input[type='date'] {
+  padding-right: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rangeDateField input[type='date']::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rangeDateField input[type='date']::-webkit-clear-button,
+.rangeDateField input[type='date']::-webkit-inner-spin-button {
+  display: none;
+}
+
+.rangeDateIcon {
+  position: absolute;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.rangeField .input {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+@media (max-width: 420px) {
+  .timeRange {
+    gap: 7px;
+  }
+
+  .colorPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.footer {
+  position: sticky;
+  z-index: 2;
+  right: 0;
+  bottom: -20px;
+  left: 0;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin: -76px -20px 0;
+  padding: 14px 20px 20px;
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  border-top: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+}
+
+.modalPanel {
+  height: 90vh;
+  height: 90dvh;
+  max-height: 90dvh;
+}
+
+.scrollContent { padding-bottom: 96px; }
+
+.button {
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.buttonPrimary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.buttonPrimary:hover {
+  background: var(--color-primary-hover);
+}
+
+.buttonSecondary { color: var(--color-text-muted); background: var(--color-bg); }
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  font-size: 12px;
+  color: var(--color-danger);
+}
+
+@media (max-width: 520px) {
+  .scheduleList { gap: 10px; }
+  .scheduleCard { padding: 10px; }
+  .scheduleCardBody { padding-top: 9px; }
+  .rangeToggle { margin-bottom: 10px; padding-bottom: 10px; }
+  .displayModeGroup, .typeList { gap: 6px; }
+  .displayModeOption { min-height: 38px; padding: 7px 9px; font-size: 13px; }
+  .typeList { margin-bottom: 10px; }
+  .typeOption { min-height: 36px; padding: 7px 10px; font-size: 13px; }
+}
+
+.holidaySettings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.holidaySizeSettings {
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 12px;
+}
+.holidaySizeSettings > label { display: block; font-weight: 600; }
+.holidaySizeControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.holidaySizeControls input[type='range'] {
+  width: 100%; min-width: 0; margin: 0;
+  accent-color: var(--color-primary); cursor: pointer;
+}
+.holidaySizeControls input[type='number'] {
+  box-sizing: border-box; width: 100%; min-width: 0; height: 34px;
+  padding: 6px; border: 1px solid var(--color-border); border-radius: 6px;
+  background: var(--color-surface); color: var(--color-text); font: inherit; text-align: center;
+}
+.holidaySizeControls > span { color: var(--color-text-muted); }
+.holidaySizeActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.holidaySizeActions .colorReset {
+  margin: 0; min-height: 34px; padding: 7px 10px;
+  border: 1px solid var(--color-border); border-radius: 6px;
+  background: var(--color-surface); color: var(--color-text); font-size: 12px;
+}
+.holidaySizeActions .colorReset:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.holidaySizeActions button[aria-pressed='true'] {
+  color: var(--color-primary); border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+}
+.holidaySizeSettings > p { margin: 10px 0 0; color: var(--color-text-muted); line-height: 1.5; }
+
+.holidaySettings .colorRowLabel {
+  flex: 0 0 88px;
+  white-space: nowrap;
+}
+
+.holidaySettings .colorRow > .colorRowInput {
+  flex: 0 1 150px;
+}
+
+.holidaySettings .colorReset {
+  margin-left: 0;
+}
+
+.holidaySettings .colorRow + .colorRow {
+  margin-top: 0;
+}
